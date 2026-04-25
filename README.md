@@ -78,9 +78,6 @@ Vinculada a `usuarios` (rol odontologo). Almacena datos profesionales.
 ### `pacientes`
 Vinculada a `usuarios` (rol paciente). Incluye historial de alergias.
 
-### `tratamientos`
-Catálogo de servicios ofrecidos (duración en minutos y precio).
-
 ### `citas`
 Tabla principal de operación. Relaciona paciente + odontólogo + tratamiento con fecha, hora y estado. Tiene restricción UNIQUE para evitar doble reserva.
 

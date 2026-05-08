@@ -16,6 +16,11 @@ from crud_personal import (
     crear_personal, listar_personal, actualizar_personal,
     eliminar_personal
 )
+from pdf import (
+    generar_pdf_pacientes, generar_pdf_odontologos,
+    generar_pdf_tratamientos, generar_pdf_citas,
+    generar_pdf_completo
+)
 
 def limpiar_pantalla():
     os.system("cls" if os.name == "nt" else "clear")
@@ -111,6 +116,45 @@ def menu_personal(usuario: dict):
             pausar()
 
 
+def menu_reportes(usuario: dict):
+    """Sub-menú de Reportes en PDF (solo admin)."""
+    while True:
+        limpiar_pantalla()
+        encabezado("GENERACIÓN DE REPORTES [Admin]")
+        print("  [1] Reporte de Pacientes")
+        print("  [2] Reporte de Odontologos")
+        print("  [3] Reporte de Tratamientos")
+        print("  [4] Reporte de Citas")
+        print("  [5] Reporte Completo")
+        print("  [0] Volver al menú principal")
+        print()
+
+        opcion = input("  Seleccione: ").strip()
+        limpiar_pantalla()
+
+        if opcion == "1":
+            generar_pdf_pacientes()
+            pausar()
+        elif opcion == "2":
+            generar_pdf_odontologos()
+            pausar()
+        elif opcion == "3":
+            generar_pdf_tratamientos()
+            pausar()
+        elif opcion == "4":
+            generar_pdf_citas()
+            pausar()
+        elif opcion == "5":
+            generar_pdf_completo()
+            pausar()
+        elif opcion == "0":
+            break
+        else:
+            print("  ⚠  Opción no válida.")
+            pausar()
+
+
+
 def menu_principal(usuario: dict):
     """Menú principal adaptado al rol del usuario."""
     while True:
@@ -128,6 +172,8 @@ def menu_principal(usuario: dict):
             opciones_validas.append("2")
             print("  [3] Gestión del Personal  (CRUD completo)")
             opciones_validas.append("3")
+            print("  [4] Generación de Reportes  (PDF)")
+            opciones_validas.append("4")
 
         print("  [0] Cerrar sesión")
         opciones_validas.append("0")
@@ -141,6 +187,8 @@ def menu_principal(usuario: dict):
             menu_pacientes(usuario)
         elif opcion == "3" and rol == "admin":
             menu_personal(usuario)
+        elif opcion == "4" and rol == "admin":
+            menu_reportes(usuario)
         elif opcion == "0":
             print("\n  Sesión cerrada. ¡Hasta luego!\n")
             break
